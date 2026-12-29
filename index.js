@@ -11,6 +11,15 @@ const app = express();
 
 app.use(express.json());
 app.use('/api/tasks', router)
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Task Manager API',
+    status: 'ok',
+    docs: 'https://github.com/Ahmed-Elsaftawy/task-manager#readme',
+    endpoints: '/api/tasks'
+  });
+});
+
 app.use((req, res) => res.status(404).json({ status: "Failed", message: "This Page Does not Exist" }))
 //connect to the DataBase
 await mongoose.connect(process.env.MONGODB_URI).then(() => {
